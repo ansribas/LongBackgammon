@@ -116,7 +116,7 @@ public class UiKit {
             ".lb-rules-nav-btn.active { background-color: @accent_bg_color; color: @accent_fg_color; font-weight: 700; }" +
             ".lb-rules-nav-btn.active:hover { background-color: @accent_bg_color; filter: brightness(1.06); }" +
             ".lb-rules-nav-btn.active label { color: @accent_fg_color; font-weight: 700; }" +
-            ".lb-rule-icon-box { border-radius: 8px; min-width: 32px; min-height: 32px; }" +
+            ".lb-rule-icon-box { border-radius: 10px; min-width: 38px; min-height: 38px; }" +
             ".lb-rule-icon-box.purple { background-color: alpha(#9141ac, 0.14); }" +
             ".lb-rule-icon-box.blue { background-color: alpha(#3584e4, 0.14); }" +
             ".lb-rule-icon-box.orange { background-color: alpha(#ff7800, 0.14); }" +
@@ -151,7 +151,7 @@ public class UiKit {
             ".lb-rule-victory-pts { font-size: 0.95rem; font-weight: 800; }" +
             ".lb-rule-tip-card { border-radius: 12px; padding: 14px; background-color: alpha(#ff7800, 0.06);" +
             "  border: 1px solid alpha(#ff7800, 0.22); }" +
-            ".lb-rule-tip-icon { border-radius: 999px; min-width: 32px; min-height: 32px; background-color: alpha(#ff7800, 0.15); }" +
+            ".lb-rule-tip-icon { border-radius: 999px; min-width: 38px; min-height: 38px; background-color: alpha(#ff7800, 0.15); }" +
             ".lb-rule-body { font-size: 0.92rem; }" +
             ".lb-rule-body-med { font-size: 0.92rem; font-weight: 500; }" +
             ".lb-rule-body-semi { font-size: 0.90rem; font-weight: 600; }" +

@@ -384,8 +384,13 @@ public class RulesView : PopupView {
 
         var icon_wrap = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
         icon_wrap.add_css_class ("lb-rule-tip-icon");
+        icon_wrap.width_request = 38;
+        icon_wrap.height_request = 38;
+        icon_wrap.hexpand = false;
+        icon_wrap.vexpand = false;
+        icon_wrap.halign = Gtk.Align.START;
         icon_wrap.valign = Gtk.Align.START;
-        var bulb = new SFIcon ("lightbulb.fill", 18, UiKit.rgba (AdwColors.ORANGE));
+        var bulb = new SFIcon ("lightbulb.fill", 22, UiKit.rgba (AdwColors.ORANGE));
         bulb.halign = Gtk.Align.CENTER;
         bulb.valign = Gtk.Align.CENTER;
         bulb.hexpand = true;
@@ -412,7 +417,13 @@ public class RulesView : PopupView {
         var icon_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
         icon_box.add_css_class ("lb-rule-icon-box");
         icon_box.add_css_class (accent_class);
-        var icon_lbl = UiKit.label (icon, "lb-title3", 0.5f);
+        icon_box.width_request = 38;
+        icon_box.height_request = 38;
+        icon_box.hexpand = false;
+        icon_box.vexpand = false;
+        icon_box.halign = Gtk.Align.START;
+        icon_box.valign = Gtk.Align.CENTER;
+        var icon_lbl = UiKit.label (icon, "lb-title2", 0.5f);
         icon_lbl.hexpand = true;
         icon_lbl.halign = Gtk.Align.CENTER;
         icon_lbl.valign = Gtk.Align.CENTER;
@@ -477,6 +488,11 @@ public class RulesView : PopupView {
         var badge = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 3);
         badge.add_css_class ("lb-rule-victory-badge");
         badge.add_css_class (accent_class);
+        badge.width_request = 68;
+        badge.height_request = 36;
+        badge.hexpand = false;
+        badge.vexpand = false;
+        badge.halign = Gtk.Align.START;
         badge.valign = Gtk.Align.CENTER;
 
         var badge_inner = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 3);
