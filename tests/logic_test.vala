@@ -794,6 +794,60 @@ public class LogicTestSuite {
     assert_true (forfeit_entry.result.is_forfeit, "forfeit flag true");
 
     // =========================================================================
+    // 10. Тесты статистики по умолчанию (StatsStore.default_players)
+    // =========================================================================
+    var defaults = StatsStore.default_players ();
+    assert_equal_int ((int) defaults.size (), 10, "default players count is 10");
+
+    string[] expected_order = {
+        "Oliver", "Emma", "Lucas", "Sophia", "Liam",
+        "Noah", "Mia", "Ethan", "Chloe", "Leo"
+    };
+    int[] expected_stars = { 48, 44, 39, 35, 31, 27, 23, 19, 15, 11 };
+
+    for (int i = 0; i < expected_order.length; i++) {
+        var pname = expected_order[i];
+        var st = defaults.lookup (pname);
+        assert_true (st != null, "default player exists: " + pname);
+        if (st != null) {
+            int total_wins = st.oin_victories + st.mars_victories + st.home_mars_victories;
+            assert_equal_int (st.games_played, total_wins + st.losses, pname + " games == wins + losses");
+            assert_equal_int (st.total_points, expected_stars[i], pname + " total_points matches");
+            assert_true (st.win_rate >= 54.9 && st.win_rate <= 69.1, pname + " win_rate in [55%, 69%]");
+            double ratio = (double) st.oin_victories / (double) st.mars_victories;
+            assert_true (ratio >= 1.99 && ratio <= 2.51, pname + " oin/mars ratio in [2.0, 2.5]");
+            if (i > 0) {
+                var prev = defaults.lookup (expected_order[i - 1]);
+                assert_true (prev.total_points > st.total_points, "strictly descending stars");
+                assert_true (prev.win_rate >= st.win_rate, "non-increasing win rate");
+            }
+        }
+    }
+
+    // Проверка локализации новых бейджей правил во всех доступных языках
+    string[] badge_keys = {
+        "rulesBadge15Checkers",
+        "rulesBadgeFullLap",
+        "rulesBadgeBearOffFirst",
+        "rulesBadgeCounterClockwise",
+        "rulesBadgeDiceExample",
+        "rulesBadgeDiceSum",
+        "rulesBadgeDouble",
+        "rulesBadgeDoubleMoves",
+        "rulesBadgeTwoCheckers",
+        "rulesBadgeHomePoints",
+        "rulesBadgeAllInHome"
+    };
+    var langs = LocalizationManager.shared ().available_languages ();
+    assert_true (langs.length >= 14, "at least 14 languages loaded");
+    foreach (var lang in langs) {
+        foreach (var bkey in badge_keys) {
+            var val = LocalizationManager.shared ().string_for_key (bkey, lang);
+            assert_true (val != "" && val != bkey, "translation present for " + lang.raw_value + ":" + bkey);
+        }
+    }
+
+    // =========================================================================
     // Финальный отчет
     // =========================================================================
     if (failed == 0) {

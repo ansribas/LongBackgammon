@@ -174,6 +174,15 @@ int main (string[] args) {
     }
     SettingsStore.shared ().set_graphics_renderer (orig_renderer);
 
+    // Проверка создания обновлённого окна правил (RulesView) и парсинга пунктов
+    var rules = new RulesView ();
+    rules.update_board_side (720);
+    var parsed = RulesView.parse_bullets ("• Первый пункт\n• Второй пункт\n\nТретий пункт");
+    if (parsed.length != 3 || parsed[0] != "Первый пункт" || parsed[1] != "Второй пункт" || parsed[2] != "Третий пункт") {
+        stderr.printf ("FAIL: RulesView.parse_bullets returned unexpected result\n");
+        return 1;
+    }
+
     stderr.printf ("ui_test OK\n");
     return 0;
 }

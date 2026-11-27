@@ -423,6 +423,148 @@ public class SFIcon : Gtk.DrawingArea {
             rounded (cr, 0.16, 0.26, 0.32, 0.48, 0.07);
             cr.fill ();
             break;
+        case "circle.circle.fill":
+            cr.arc (0.5, 0.5, 0.44, 0, 2 * Math.PI);
+            cr.fill ();
+            knockout_begin (cr);
+            cr.set_line_width (0.09);
+            cr.arc (0.5, 0.5, 0.27, 0, 2 * Math.PI);
+            cr.stroke ();
+            knockout_end (cr);
+            break;
+        case "flag.checkered":
+            cr.set_line_width (0.09);
+            cr.move_to (0.18, 0.12);
+            cr.line_to (0.18, 0.90);
+            cr.stroke ();
+            // Флажок с шахматным узором 3×2
+            double fx = 0.22;
+            double fy = 0.14;
+            double cw = 0.22;
+            double ch = 0.22;
+            for (int r = 0; r < 2; r++) {
+                for (int col = 0; col < 3; col++) {
+                    if ((r + col) % 2 == 0) {
+                        cr.rectangle (fx + col * cw, fy + r * ch, cw, ch);
+                        cr.fill ();
+                    }
+                }
+            }
+            cr.set_line_width (0.05);
+            cr.rectangle (fx, fy, cw * 3, ch * 2);
+            cr.stroke ();
+            break;
+        case "arrow.counterclockwise.circle.fill":
+            cr.arc (0.5, 0.5, 0.46, 0, 2 * Math.PI);
+            cr.fill ();
+            knockout_begin (cr);
+            cr.set_line_width (0.09);
+            cr.arc (0.5, 0.52, 0.24, -Math.PI * 0.25, Math.PI * 1.30);
+            cr.stroke ();
+            // Стрелка против часовой стрелки вверху
+            cr.move_to (0.24, 0.38);
+            cr.line_to (0.42, 0.22);
+            cr.line_to (0.44, 0.44);
+            cr.close_path ();
+            cr.fill ();
+            knockout_end (cr);
+            break;
+        case "bolt.fill":
+            cr.move_to (0.58, 0.06);
+            cr.line_to (0.20, 0.54);
+            cr.line_to (0.48, 0.54);
+            cr.line_to (0.40, 0.94);
+            cr.line_to (0.80, 0.44);
+            cr.line_to (0.52, 0.44);
+            cr.close_path ();
+            cr.fill ();
+            break;
+        case "shield.lefthalf.filled":
+            cr.set_line_width (0.08);
+            cr.move_to (0.50, 0.08);
+            cr.line_to (0.86, 0.20);
+            cr.line_to (0.86, 0.50);
+            cr.curve_to (0.86, 0.72, 0.68, 0.86, 0.50, 0.94);
+            cr.curve_to (0.32, 0.86, 0.14, 0.72, 0.14, 0.50);
+            cr.line_to (0.14, 0.20);
+            cr.close_path ();
+            cr.stroke ();
+            // Левая половина залита
+            cr.move_to (0.50, 0.08);
+            cr.line_to (0.14, 0.20);
+            cr.line_to (0.14, 0.50);
+            cr.curve_to (0.14, 0.72, 0.32, 0.86, 0.50, 0.94);
+            cr.close_path ();
+            cr.fill ();
+            break;
+        case "exclamationmark.octagon.fill":
+            cr.move_to (0.32, 0.06);
+            cr.line_to (0.68, 0.06);
+            cr.line_to (0.94, 0.32);
+            cr.line_to (0.94, 0.68);
+            cr.line_to (0.68, 0.94);
+            cr.line_to (0.32, 0.94);
+            cr.line_to (0.06, 0.68);
+            cr.line_to (0.06, 0.32);
+            cr.close_path ();
+            cr.fill ();
+            knockout_begin (cr);
+            cr.set_line_width (0.11);
+            cr.move_to (0.50, 0.26);
+            cr.line_to (0.50, 0.56);
+            cr.stroke ();
+            cr.arc (0.50, 0.73, 0.065, 0, 2 * Math.PI);
+            cr.fill ();
+            knockout_end (cr);
+            break;
+        case "house.fill":
+            cr.move_to (0.50, 0.10);
+            cr.line_to (0.92, 0.48);
+            cr.line_to (0.80, 0.48);
+            cr.line_to (0.80, 0.88);
+            cr.line_to (0.20, 0.88);
+            cr.line_to (0.20, 0.48);
+            cr.line_to (0.08, 0.48);
+            cr.close_path ();
+            cr.fill ();
+            knockout_begin (cr);
+            rounded (cr, 0.41, 0.56, 0.18, 0.32, 0.03);
+            cr.fill ();
+            knockout_end (cr);
+            break;
+        case "arrow.right":
+            cr.set_line_width (0.12);
+            cr.move_to (0.14, 0.50);
+            cr.line_to (0.82, 0.50);
+            cr.move_to (0.56, 0.24);
+            cr.line_to (0.84, 0.50);
+            cr.line_to (0.56, 0.76);
+            cr.stroke ();
+            break;
+        case "arrow.up.right.square.fill":
+            rounded (cr, 0.08, 0.08, 0.84, 0.84, 0.18);
+            cr.fill ();
+            knockout_begin (cr);
+            cr.set_line_width (0.10);
+            cr.move_to (0.32, 0.68);
+            cr.line_to (0.68, 0.32);
+            cr.move_to (0.40, 0.32);
+            cr.line_to (0.68, 0.32);
+            cr.line_to (0.68, 0.60);
+            cr.stroke ();
+            knockout_end (cr);
+            break;
+        case "lightbulb.fill":
+            cr.arc (0.50, 0.38, 0.28, Math.PI * 0.75, Math.PI * 2.25);
+            cr.line_to (0.62, 0.68);
+            cr.line_to (0.38, 0.68);
+            cr.close_path ();
+            cr.fill ();
+            rounded (cr, 0.38, 0.73, 0.24, 0.08, 0.03);
+            cr.fill ();
+            rounded (cr, 0.42, 0.84, 0.16, 0.08, 0.03);
+            cr.fill ();
+            break;
         default:
             break;
         }

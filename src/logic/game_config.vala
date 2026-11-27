@@ -557,6 +557,19 @@ public class Localization {
     public static string rules_victory_text () { return tr ("rulesVictoryText"); }
     public static string rules_tip_title () { return tr ("rulesTipTitle"); }
     public static string rules_tip_text () { return tr ("rulesTipText"); }
+
+    // MARK: - Бейджи и визуальные маркеры правил
+    public static string rules_badge_15_checkers () { return tr ("rulesBadge15Checkers"); }
+    public static string rules_badge_full_lap () { return tr ("rulesBadgeFullLap"); }
+    public static string rules_badge_bear_off_first () { return tr ("rulesBadgeBearOffFirst"); }
+    public static string rules_badge_counter_clockwise () { return tr ("rulesBadgeCounterClockwise"); }
+    public static string rules_badge_dice_example () { return tr ("rulesBadgeDiceExample"); }
+    public static string rules_badge_dice_sum () { return tr ("rulesBadgeDiceSum"); }
+    public static string rules_badge_double () { return tr ("rulesBadgeDouble"); }
+    public static string rules_badge_double_moves () { return tr ("rulesBadgeDoubleMoves"); }
+    public static string rules_badge_two_checkers () { return tr ("rulesBadgeTwoCheckers"); }
+    public static string rules_badge_home_points () { return tr ("rulesBadgeHomePoints"); }
+    public static string rules_badge_all_in_home () { return tr ("rulesBadgeAllInHome"); }
 }
 
 } /* namespace Longbackgammon */

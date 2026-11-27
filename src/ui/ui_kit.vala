@@ -105,9 +105,56 @@ public class UiKit {
             ".lb-seg > button:checked:hover { filter: brightness(1.08); }" +
             ".lb-seg > button:checked:active { filter: brightness(0.92); }" +
             ".lb-entry { min-height: 32px; font-size: 0.95rem; }" +
-            // Карточка правила (RuleSection)
-            ".lb-rule-card { padding: 16px; border-radius: 14px; background-color: alpha(currentColor, 0.04);" +
+            // Карточка правила и элементы справки (RulesView)
+            ".lb-rule-card { padding: 14px; border-radius: 14px; background-color: alpha(var(--view-bg-color, @view_bg_color), 0.6);" +
             "  border: 1px solid alpha(currentColor, 0.08); }" +
+            ".lb-rules-nav { background-color: alpha(currentColor, 0.03); }" +
+            ".lb-rules-nav-btn { border-radius: 7px; padding: 6px; min-height: 0; min-width: 0;" +
+            "  background-color: alpha(currentColor, 0.04); background-image: none; border: none; box-shadow: none;" +
+            "  font-size: 0.78rem; font-weight: 500; transition: all 150ms ease-in-out; }" +
+            ".lb-rules-nav-btn:hover { background-color: alpha(currentColor, 0.09); }" +
+            ".lb-rules-nav-btn.active { background-color: @accent_bg_color; color: @accent_fg_color; font-weight: 700; }" +
+            ".lb-rules-nav-btn.active:hover { background-color: @accent_bg_color; filter: brightness(1.06); }" +
+            ".lb-rules-nav-btn.active label { color: @accent_fg_color; font-weight: 700; }" +
+            ".lb-rule-icon-box { border-radius: 8px; min-width: 32px; min-height: 32px; }" +
+            ".lb-rule-icon-box.purple { background-color: alpha(#9141ac, 0.14); }" +
+            ".lb-rule-icon-box.blue { background-color: alpha(#3584e4, 0.14); }" +
+            ".lb-rule-icon-box.orange { background-color: alpha(#ff7800, 0.14); }" +
+            ".lb-rule-icon-box.indigo { background-color: alpha(#613583, 0.16); }" +
+            ".lb-rule-icon-box.red { background-color: alpha(#e01b24, 0.14); }" +
+            ".lb-rule-icon-box.teal { background-color: alpha(#2aa1b3, 0.14); }" +
+            ".lb-rule-icon-box.yellow { background-color: alpha(#f6d32d, 0.18); }" +
+            ".lb-rule-badge { border-radius: 6px; padding: 5px 8px; font-size: 0.78rem; font-weight: 700; }" +
+            ".lb-rule-badge.purple { background-color: alpha(#9141ac, 0.12); color: #9141ac; }" +
+            ".lb-rule-badge.blue { background-color: alpha(#3584e4, 0.12); color: #3584e4; }" +
+            ".lb-rule-badge.green { background-color: alpha(#2ec27e, 0.14); color: #26a269; }" +
+            ".lb-rule-badge.teal { background-color: alpha(#2aa1b3, 0.12); color: #2aa1b3; }" +
+            ".lb-rule-badge.orange { background-color: alpha(#ff7800, 0.12); color: #e66100; }" +
+            ".lb-rule-banner-blue { border-radius: 6px; padding: 6px 10px; background-color: alpha(#3584e4, 0.10); color: #3584e4; font-size: 0.82rem; font-weight: 600; }" +
+            ".lb-rule-bullet-num { border-radius: 999px; min-width: 20px; min-height: 20px;" +
+            "  background-color: alpha(#3584e4, 0.18); color: #3584e4; font-size: 0.7rem; font-weight: 700; }" +
+            ".lb-rule-dice-box { border-radius: 8px; padding: 8px; background-color: alpha(currentColor, 0.04); }" +
+            ".lb-rule-dice-box.double { background-color: alpha(#ff7800, 0.08); }" +
+            ".lb-rule-4x { border-radius: 4px; padding: 1px 5px; background-color: alpha(#ff7800, 0.20); color: #ff7800; font-size: 0.72rem; font-weight: 800; }" +
+            ".lb-rule-head-main { border-radius: 8px; padding: 10px; background-color: alpha(#613583, 0.08); }" +
+            ".lb-rule-head-num { border-radius: 999px; min-width: 24px; min-height: 24px;" +
+            "  background-color: #613583; color: white; font-size: 0.9rem; font-weight: 800; }" +
+            ".lb-rule-head-exc { border-radius: 8px; padding: 10px; background-color: alpha(#ff7800, 0.09); }" +
+            ".lb-rule-exc-double { border-radius: 5px; padding: 3px; background-color: alpha(currentColor, 0.05); }" +
+            ".lb-rule-block-warn { border-radius: 8px; padding: 10px; background-color: alpha(#e01b24, 0.08); }" +
+            ".lb-rule-victory-row { border-radius: 10px; padding: 10px; background-color: alpha(currentColor, 0.035);" +
+            "  border: 1px solid alpha(currentColor, 0.06); }" +
+            ".lb-rule-victory-badge { border-radius: 8px; min-width: 68px; min-height: 36px; }" +
+            ".lb-rule-victory-badge.blue { background-color: alpha(#3584e4, 0.12); color: #3584e4; }" +
+            ".lb-rule-victory-badge.orange { background-color: alpha(#ff7800, 0.12); color: #ff7800; }" +
+            ".lb-rule-victory-badge.red { background-color: alpha(#e01b24, 0.12); color: #e01b24; }" +
+            ".lb-rule-victory-pts { font-size: 0.95rem; font-weight: 800; }" +
+            ".lb-rule-tip-card { border-radius: 12px; padding: 14px; background-color: alpha(#ff7800, 0.06);" +
+            "  border: 1px solid alpha(#ff7800, 0.22); }" +
+            ".lb-rule-tip-icon { border-radius: 999px; min-width: 32px; min-height: 32px; background-color: alpha(#ff7800, 0.15); }" +
+            ".lb-rule-body { font-size: 0.92rem; }" +
+            ".lb-rule-body-med { font-size: 0.92rem; font-weight: 500; }" +
+            ".lb-rule-body-semi { font-size: 0.90rem; font-weight: 600; }" +
             // Затемнение (диалоги восстановления и подтверждения)
             ".lb-dim { background-color: alpha(black, 0.15); }" +
             // Статистика
