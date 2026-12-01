@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: longbackgammon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 21:45+0200\n"
+"POT-Creation-Date: 2026-12-01 23:40+0200\n"
 "PO-Revision-Date: 2026-10-26 09:00+0200\n"
 "Last-Translator: Aleksey Svetlov <ansribas>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -62,6 +62,44 @@ msgstr "Интерактивный справочник правил и подс
 
 #: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:62
 msgid ""
+"Redesigned the game rules reference with a 4x2 quick navigation bar, visual "
+"cards, mini dice illustrations, badges, and victory point rows with stars. "
+"Added 10 balanced default player presets to the leaderboard, updated the end-"
+"game confirmation and game restoration dialogs with colored player names and "
+"star ratings, unified modal dialog widths to 600px, and updated all 14 "
+"translations."
+msgstr ""
+"Обновлённый справочник правил игры с панелью быстрой навигации 4×2, "
+"визуальными карточками, миниатюрами игральных костей, бейджами и таблицей "
+"типов побед со звёздами. Добавлены 10 предустановленных игроков со "
+"сбалансированной статистикой, обновлены диалоги завершения и восстановления "
+"партии с подсветкой имени игрока и отображением звёзд, унифицирована ширина "
+"модальных окон (600 px) и обновлены переводы на все 14 языков."
+
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:67
+msgid ""
+"Documented commercial subscription origin for audio assets and application "
+"icon licensing (CC0-1.0), and updated packaging specifications for Fedora "
+"review compliance."
+msgstr ""
+"Задокументировано происхождение аудиофайлов и лицензирование значка "
+"приложения (CC0-1.0), а также обновлена спецификация сборки пакетов в "
+"соответствии с требованиями Fedora."
+
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:72
+msgid ""
+"Cleaned audio asset metadata, comprehensive multimedia provenance and "
+"licensing documentation (CC0-1.0), Fedora packaging compliance improvements "
+"with D-Bus directory co-ownership, and automated test suite execution in "
+"packaging builds."
+msgstr ""
+"Очищены метаданные аудиофайлов, добавлена полная документация по "
+"происхождению и лицензированию мультимедиа (CC0-1.0), улучшена совместимость "
+"пакета Fedora с совместным владением каталогами D-Bus и включён "
+"автоматический прогон тестов при сборке пакетов."
+
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:77
+msgid ""
 "Redesigned player statistics window matching the Game Over screen aesthetic, "
 "featuring modular rounded cells, star rating indicators, compact sidebar "
 "player list with GNOME accent highlights, widened 640px layout with adaptive "
@@ -72,7 +110,7 @@ msgstr ""
 "компактный список игроков с системным акцентным цветом GNOME, расширенная "
 "компоновка 640 px с адаптивным сокращением имён и обновлённая локализация."
 
-#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:67
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:82
 msgid ""
 "Turn-by-turn game autosave with forfeit state recovery, selectable graphics "
 "renderer (Cairo / OpenGL), modular architecture and UI performance "
@@ -84,7 +122,7 @@ msgstr ""
 "производительности интерфейса, улучшенные значки панели заголовка и "
 "официальная поддержка пакетов RPM и Snap."
 
-#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:72
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:87
 msgid ""
 "Redesigned Game Over modal with sequential tally counters, flying reward/"
 "deduction stars, and celebratory fireworks for Mars/Home Mars victories. "
@@ -99,7 +137,7 @@ msgstr ""
 "при наведении, добавлены новые звуковые эффекты победы и поражения, а также "
 "проведена масштабная оптимизация памяти и процессора."
 
-#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:77
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:92
 msgid ""
 "GNOME Human Interface Guidelines alignment: standard Libadwaita header bar "
 "button sizing and symbolic icons, primary menu placed next to window "
@@ -113,7 +151,7 @@ msgstr ""
 "шрифтов для специальных возможностей, окно комбинаций клавиш (Ctrl+?) и "
 "ссылка для пожертвований."
 
-#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:82
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:97
 msgid ""
 "Configurable board side selection (Left / Right) with smooth transitions, "
 "animated checker collection into trays, panel docking sound effects, hidden "
@@ -123,7 +161,7 @@ msgstr ""
 "анимированный сбор шашек в лотки, звуковые эффекты стыковки панелей, скрытый "
 "сброс статистики и улучшения процесса снятия шашек."
 
-#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:87
+#: data/io.github.ansribas.LongBackgammon.metainfo.xml.in:102
 msgid "Initial release of Long Backgammon for Linux."
 msgstr "Первый выпуск «Длинных нард» для Linux."
 
