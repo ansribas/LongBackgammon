@@ -717,8 +717,7 @@ public class Window : Adw.ApplicationWindow {
             is_new_game_presented = true;
             return;
         }
-        var name = data.current_player == CheckerColor.WHITE ? data.white_player_name : data.black_player_name;
-        var v = new RestoreGameView (name);
+        var v = new RestoreGameView (session);
         v.continue_requested.connect (() => {
             var d = SavedGameStore.shared ().load ();
             show_restore_game = false;

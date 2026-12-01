@@ -20,7 +20,7 @@ public class SettingsView : PopupView {
     private ulong settings_handler = 0;
 
     public SettingsView () {
-        base (580);
+        base (600);
         build ();
         settings_handler = SettingsStore.shared ().changed.connect (() => {
             var s = SettingsStore.shared ();

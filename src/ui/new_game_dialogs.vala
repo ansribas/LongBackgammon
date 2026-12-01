@@ -20,7 +20,7 @@ public class NewGameView : PopupView {
     private Gtk.Entry player1_entry;
 
     public NewGameView (bool show_close_button) {
-        base (440);
+        base (600);
         var s = SettingsStore.shared ();
 
         var header = new PopupHeader (Localization.new_game_header (), show_close_button);
@@ -155,17 +155,17 @@ public class ConfirmNewGameView : PopupView {
     private Flasher flasher;
 
     public ConfirmNewGameView (GameSession session) {
-        base (420);
+        base (600);
         flasher = new Flasher (this);
 
-        var header = new PopupHeader (Localization.confirm_new_game_title (), false);
+        var header = new PopupHeader (Localization.confirm_end_game_title (), false);
         append (header);
         append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
 
-        var msg = UiKit.label (Localization.confirm_new_game_message (session.player_name (session.current_player)),
-            "lb-body", 0.5f);
-        msg.wrap = true;
-        msg.justify = Gtk.Justification.CENTER;
+        var color = session.current_player;
+        var name = session.player_name (color);
+        var stars = StatsStore.shared ().player_stars (name);
+        var msg = build_player_message (Localization.tr ("confirmEndGameMessage"), "{loser}", name, color, stars);
         msg.margin_start = 24;
         msg.margin_end = 24;
         msg.margin_top = 24;
@@ -179,12 +179,12 @@ public class ConfirmNewGameView : PopupView {
         buttons.margin_end = 24;
         buttons.margin_top = 24;
         buttons.margin_bottom = 24;
-        var ok = UiKit.button (Localization.confirm_new_game_start (), "lb-btn-blue", "lb-btn-mid");
-        ok.clicked.connect (() => { confirmed (); });
-        buttons.append (ok);
-        var cancel = UiKit.button (Localization.confirm_new_game_cancel (), "lb-btn-gray", "lb-btn-mid");
+        var cancel = UiKit.button (Localization.confirm_end_game_cancel (), "lb-btn-blue", "lb-btn-mid");
         cancel.clicked.connect (() => { cancelled (); });
         buttons.append (cancel);
+        var end_btn = UiKit.button (Localization.confirm_end_game_action (), "lb-btn-red80", "lb-btn-mid");
+        end_btn.clicked.connect (() => { confirmed (); });
+        buttons.append (end_btn);
         append (buttons);
     }
 
@@ -197,6 +197,36 @@ public class ConfirmNewGameView : PopupView {
         flasher.stop ();
         base.dispose ();
     }
+
+    /** Форматирует сообщение с выделением имени игрока цветом стороны и отображением его звёзд. */
+    internal static Gtk.Label build_player_message (string template, string placeholder, string name,
+                                                    CheckerColor color, int stars) {
+        string color_hex = (color == CheckerColor.WHITE) ? AdwColors.BLUE : AdwColors.ORANGE;
+        string escaped_name = Markup.escape_text (name);
+        string player_markup = "<span foreground=\"%s\" weight=\"bold\">%s</span>".printf (color_hex, escaped_name);
+        if (stars > 0) {
+            player_markup += " <span foreground=\"%s\" weight=\"bold\">★ %d</span>".printf (AdwColors.ORANGE, stars);
+        }
+
+        string markup;
+        int idx = template.index_of (placeholder);
+        if (idx >= 0) {
+            string prefix = Markup.escape_text (template.substring (0, idx));
+            string suffix = Markup.escape_text (template.substring (idx + placeholder.length));
+            markup = prefix + player_markup + suffix;
+        } else {
+            markup = Markup.escape_text (template);
+        }
+
+        var msg = new Gtk.Label (null);
+        msg.add_css_class ("lb-body");
+        msg.set_markup (markup);
+        msg.xalign = 0.5f;
+        msg.wrap = true;
+        msg.natural_wrap_mode = Gtk.NaturalWrapMode.WORD;
+        msg.justify = Gtk.Justification.CENTER;
+        return msg;
+    }
 }
 
 /**
@@ -207,8 +237,8 @@ public class RestoreGameView : PopupView {
     public signal void forfeit_requested ();
     private Flasher flasher;
 
-    public RestoreGameView (string player_name) {
-        base (380);
+    public RestoreGameView (GameSession session) {
+        base (600);
         flasher = new Flasher (this);
 
         var header = new PopupHeader (Localization.restore_game_title (), false);
@@ -225,9 +255,22 @@ public class RestoreGameView : PopupView {
         icon.margin_top = 8;
         content.append (icon);
 
-        var msg = UiKit.label (Localization.restore_game_message (player_name), "lb-body", 0.5f);
-        msg.wrap = true;
-        msg.justify = Gtk.Justification.CENTER;
+        CheckerColor active_color;
+        string active_name;
+        var saved = SavedGameStore.shared ().load ();
+        if (saved != null) {
+            // Если игра против компьютера, незавершённая партия всегда принадлежит человеку (белые)
+            active_color = saved.is_black_computer ? CheckerColor.WHITE : saved.current_player;
+            active_name = (active_color == CheckerColor.WHITE) ? saved.white_player_name : saved.black_player_name;
+        } else {
+            active_color = session.current_player;
+            active_name = session.player_name (active_color);
+        }
+        var stars = StatsStore.shared ().player_stars (active_name);
+
+        var msg = ConfirmNewGameView.build_player_message (
+            Localization.tr ("restoreGameMessage"), "{player}", active_name, active_color, stars
+        );
         content.append (msg);
 
         var buttons = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12);

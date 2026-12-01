@@ -523,13 +523,13 @@ public class Localization {
     public static string log_result_win ()        { return tr ("logResultWin"); }
     public static string log_result_loss ()       { return tr ("logResultLoss"); }
 
-    // MARK: - Подтверждение новой игры
-    public static string confirm_new_game_title () { return tr ("confirmNewGameTitle"); }
-    public static string confirm_new_game_message (string loser) {
-        return format ("confirmNewGameMessage", new string[] { "loser", loser });
+    // MARK: - Подтверждение завершения партии
+    public static string confirm_end_game_title () { return tr ("confirmEndGameTitle"); }
+    public static string confirm_end_game_message (string loser) {
+        return format ("confirmEndGameMessage", new string[] { "loser", loser });
     }
-    public static string confirm_new_game_start () { return tr ("confirmNewGameStart"); }
-    public static string confirm_new_game_cancel () { return tr ("confirmNewGameCancel"); }
+    public static string confirm_end_game_action () { return tr ("confirmEndGameAction"); }
+    public static string confirm_end_game_cancel () { return tr ("confirmEndGameCancel"); }
 
     // MARK: - Восстановление сохранённой игры
     public static string restore_game_title ()    { return tr ("restoreGameTitle"); }

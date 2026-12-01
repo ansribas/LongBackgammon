@@ -836,7 +836,11 @@ public class LogicTestSuite {
         "rulesBadgeDoubleMoves",
         "rulesBadgeTwoCheckers",
         "rulesBadgeHomePoints",
-        "rulesBadgeAllInHome"
+        "rulesBadgeAllInHome",
+        "confirmEndGameTitle",
+        "confirmEndGameMessage",
+        "confirmEndGameAction",
+        "confirmEndGameCancel"
     };
     var langs = LocalizationManager.shared ().available_languages ();
     assert_true (langs.length >= 14, "at least 14 languages loaded");

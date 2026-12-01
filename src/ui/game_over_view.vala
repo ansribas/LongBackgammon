@@ -69,7 +69,7 @@ public class GameOverView : Gtk.Box {
         Object (orientation: Gtk.Orientation.VERTICAL, spacing: 0);
         UiKit.ensure_css ();
         this.session = session;
-        width_request = 400;
+        width_request = 600;
         add_css_class ("lb-popup");
         add_css_class ("lb-popup-gameover");
         overflow = Gtk.Overflow.HIDDEN;

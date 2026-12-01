@@ -82,8 +82,6 @@ public class StatsStore : Object {
 
     /**
      * 10 предустановленных игроков со сбалансированной статистикой для таблицы рекордов.
-     * Соотношение оинов к марсам составляет от 2.0 до 2.3 (марсов в 2–2.5 раза меньше).
-     * Процент побед масштабируется от 68.9% (макс 69%) у лидера до 55.0% (мин 55%).
      */
     public static HashTable<string, PlayerStats> default_players () {
         var map = new HashTable<string, PlayerStats> (str_hash, str_equal);
@@ -149,6 +147,27 @@ public class StatsStore : Object {
         player_stats.remove_all ();
         save ();
         changed ();
+    }
+
+    /** Возвращает количество звёзд игрока (с учётом обрезки пробелов и без учёта регистра). */
+    public int player_stars (string name) {
+        var direct = player_stats.lookup (name);
+        if (direct != null) {
+            return int.max (0, direct.total_points);
+        }
+        var trimmed = name.strip ();
+        var by_trimmed = player_stats.lookup (trimmed);
+        if (by_trimmed != null) {
+            return int.max (0, by_trimmed.total_points);
+        }
+        var lower = trimmed.down ();
+        int found = 0;
+        player_stats.foreach ((k, st) => {
+            if (k.strip ().down () == lower) {
+                found = int.max (0, st.total_points);
+            }
+        });
+        return found;
     }
 
     // MARK: - Сохранение/загрузка (INI)

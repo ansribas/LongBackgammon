@@ -183,6 +183,12 @@ int main (string[] args) {
         return 1;
     }
 
+    // Проверка создания обновлённых диалогов новой/незавершённой партии
+    var ngv = new NewGameView (true);
+    var cngv = new ConfirmNewGameView (s);
+    var rgv = new RestoreGameView (s);
+    assert (ngv != null && cngv != null && rgv != null);
+
     stderr.printf ("ui_test OK\n");
     return 0;
 }
