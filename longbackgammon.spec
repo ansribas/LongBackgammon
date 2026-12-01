@@ -1,5 +1,5 @@
 Name:           longbackgammon
-Version:        1.0.7.5
+Version:        1.8.0
 Release:        1%{?dist}
 Summary:        Classic Long Backgammon Board Game
 
@@ -69,6 +69,13 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/io.github
 %{_datadir}/longbackgammon/
 
 %changelog
+* Tue Dec 01 2026 Aleksey Svetlov <ans.ribas@gmail.com> - 1.8.0-1
+- Release 1.8.0
+- Redesign RulesView with 4x2 quick navigation, visual cards, mini dice examples, badges, and victory scoring rows
+- Add 10 balanced default player presets in StatsStore
+- Update NewGameView, ConfirmNewGameView, and RestoreGameView with highlighted player names, star ratings, and unified 600px modal widths
+- Add translations across all 14 supported languages and expand unit tests
+
 * Thu Nov 19 2026 Aleksey Svetlov <ans.ribas@gmail.com> - 1.0.7.5-1
 - Release 1.0.7.5
 - Document commercial subscription origin for audio assets in data/README.md
